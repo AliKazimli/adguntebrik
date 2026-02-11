@@ -1,0 +1,351 @@
+body,
+html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #1a1a2e, #16213e, #0f3460);
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.title {
+    position: absolute;
+    top: 20px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #e94560;
+    text-shadow: 0 0 10px rgba(233, 69, 96, 0.7);
+    z-index: 10;
+    pointer-events: none;
+}
+
+.balloons-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    /* Removed grid to allow random positioning */
+    pointer-events: none;
+    /* Let clicks pass through if needed, but balloons have pointer-events: auto */
+}
+
+/* Wrapper removed, styles applied directly to balloon */
+
+.balloon {
+    position: absolute;
+    /* Back to absolute for random positioning */
+    width: 60px;
+    height: 80px;
+    background-color: #ff5e78;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    animation: float 6s ease-in-out infinite;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    pointer-events: auto;
+    /* Vital for clicking */
+    z-index: 20;
+}
+
+.balloon::after {
+    content: '';
+    width: 2px;
+    height: 60px;
+    background-color: rgba(255, 255, 255, 0.5);
+    position: absolute;
+    bottom: -60px;
+}
+
+.balloon:hover {
+    transform: scale(1.1);
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.cake-container {
+    text-align: center;
+    opacity: 0;
+    transition: opacity 1s ease;
+    pointer-events: none;
+    /* Initially not clickable */
+}
+
+.cake-container.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.cake {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+}
+
+.cake-body {
+    width: 150px;
+    height: 100px;
+    background-color: #f7a8b8;
+    border-radius: 10px;
+    position: absolute;
+    bottom: 0;
+    left: 25px;
+    box-shadow: 0 4px 0 #d68797;
+}
+
+.cake-body::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 0;
+    width: 150px;
+    height: 40px;
+    background-color: #ffe6e9;
+    /* Icing */
+    border-radius: 10px 10px 0 0;
+}
+
+.candle {
+    width: 12px;
+    height: 40px;
+    background-color: #fff;
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.flame {
+    width: 16px;
+    height: 24px;
+    background-color: #ffca28;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: flicker 0.5s infinite alternate;
+    box-shadow: 0 0 10px #ffca28, 0 0 20px #ff6f00;
+}
+
+@keyframes flicker {
+    from {
+        transform: translateX(-50%) scale(1);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateX(-50%) scale(0.9);
+        opacity: 0.8;
+    }
+}
+
+.cake-balloon {
+    font-size: 3rem;
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    cursor: pointer;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateX(-50%) translateY(0);
+    }
+
+    50% {
+        transform: translateX(-50%) translateY(-10px);
+    }
+}
+
+/* Modals */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    /* Force highest z-index */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+    display: flex !important;
+    /* Force flex display to override hidden if conflict occurs */
+}
+
+.modal.visible {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 90%;
+    max-height: 90%;
+    position: relative;
+    text-align: center;
+}
+
+.modal-content img {
+    max-width: 100%;
+    max-height: 60vh;
+    /* Reduced to make room for text */
+    border-radius: 5px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.modal-text {
+    margin-top: 15px;
+    font-size: 1.2rem;
+    color: #333;
+    font-family: 'Dancing Script', cursive;
+    padding: 0 10px;
+}
+
+.close-btn,
+.close-letter {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 30px;
+    color: #333;
+    /* Darker close button for light modal background */
+    cursor: pointer;
+}
+
+.letter-content {
+    background-color: #fffaf0;
+    /* Paper color */
+    padding: 40px;
+    border-radius: 5px;
+    max-width: 600px;
+    color: #333;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    line-height: 1.6;
+    background-image: linear-gradient(#eee .1em, transparent .1em);
+    background-size: 100% 1.2em;
+    box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Start Screen */
+.start-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(26, 26, 46, 0.95), rgba(15, 52, 96, 0.95));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 5000;
+    transition: opacity 0.5s ease;
+}
+
+.start-content {
+    text-align: center;
+    color: #fff;
+    padding: 40px;
+    border: 2px solid #e94560;
+    border-radius: 15px;
+    background: rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
+    max-width: 80%;
+}
+
+.start-content h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #e94560;
+    margin-bottom: 20px;
+}
+
+.start-content p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+#start-btn {
+    padding: 10px 30px;
+    font-size: 1.2rem;
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    background-color: #e94560;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+#start-btn:hover {
+    background-color: #c0354a;
+    transform: scale(1.05);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+    .balloon {
+        width: 50px;
+        height: 65px;
+    }
+
+    .balloon::after {
+        height: 40px;
+        bottom: -40px;
+    }
+
+    .title {
+        font-size: 2rem;
+        top: 10px;
+    }
+
+    .start-content h1 {
+        font-size: 2rem;
+    }
+
+    .start-content p {
+        font-size: 1rem;
+    }
+}
